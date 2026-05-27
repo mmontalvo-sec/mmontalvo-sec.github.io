@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathew Montalvo | IT Support · NOC · SOC | Puerto Rico</title>
+<meta name="description" content="Graduate IT Support, NOC, and SOC-ready technician. B.S. Computer and Network Technology, 3.70 GPA, CompTIA A+/Network+ certified, 3+ years field experience, remote-ready.">
+<meta property="og:title" content="Mathew Montalvo | IT Support · NOC · SOC">
+<meta property="og:description" content="Graduate IT technician with real fieldwork, security lab experience, and customer-facing support. Puerto Rico-based, remote-ready.">
+<meta property="og:url" content="https://mmontalvo-sec.github.io">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mathew Montalvo | IT Support · NOC · SOC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600;700&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07101e;
+  --bg-nav:rgba(7,16,30,0.97);
+  --bg-card:#0c1828;
+  --bg-card-hover:#111f34;
+  --bg-alt:#090e1a;
+  --accent:#00d4ff;
+  --accent-dim:rgba(0,212,255,0.07);
+  --accent-border:rgba(0,212,255,0.18);
+  --accent-border-hi:rgba(0,212,255,0.45);
+  --green:#00e676;
+  --amber:#ffc107;
+  --red:#ff5252;
+  --text:#e2e8f0;
+  --text-dim:#8fa3bf;
+  --text-muted:#455a6e;
+  --border:rgba(255,255,255,0.06);
+  --border-card:rgba(0,212,255,0.13);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:var(--bg-nav);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:700;font-size:.95rem;color:var(--accent);text-decoration:none;letter-spacing:.1em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-family:'Exo 2',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:#07101e;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem 1.2rem;border-radius:3px;text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:#33ddff}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:7rem 2rem 5rem;position:relative;text-align:center}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,212,255,.12) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 70% 70% at center,black 30%,transparent 75%);pointer-events:none}
+.hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:350px;background:radial-gradient(ellipse at top,rgba(0,212,255,.09),transparent 60%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:860px}
+.hero-badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:100px;padding:.35rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);margin-bottom:1.8rem;letter-spacing:.06em}
+.badge-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+h1.hero-name{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.2rem,5.5vw,4.5rem);line-height:1.05;margin-bottom:.9rem;background:linear-gradient(135deg,#fff 0%,#7ae7ff 50%,#009dc4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{font-family:'JetBrains Mono',monospace;font-size:clamp(.9rem,2.2vw,1.2rem);color:var(--accent);margin-bottom:1.2rem;min-height:1.8rem;display:flex;align-items:center;justify-content:center}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-headline{font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--text-dim);max-width:640px;margin:0 auto 1rem;line-height:1.7;font-weight:400}
+.hero-location{font-size:.82rem;color:var(--text-muted);margin-bottom:2.5rem;letter-spacing:.05em}
+.hero-location strong{color:var(--green);font-weight:600}
+.hero-ctas{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#07101e;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 2rem;border-radius:3px;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-primary:hover{background:#33ddff;transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--accent-border);color:var(--accent);font-family:'Exo 2',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 2rem;border-radius:3px;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-outline:hover{background:var(--accent-dim);border-color:var(--accent);transform:translateY(-2px)}
+
+/* STATS */
+.stats-bar{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.8rem 2rem}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.5rem}
+.stat{text-align:center}
+.stat-num{font-family:'Orbitron',monospace;font-weight:700;font-size:1.7rem;color:var(--accent);display:block;line-height:1}
+.stat-lbl{font-size:.68rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-top:.35rem;display:block}
+
+/* LAYOUT */
+section{padding:5.5rem 2rem;max-width:1100px;margin:0 auto}
+.sep{height:1px;background:var(--border);max-width:1100px;margin:0 auto}
+.section-sup{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.5rem}
+.section-title{font-family:'Exo 2',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text);margin-bottom:.5rem}
+.section-title span{color:var(--accent)}
+.section-sub{font-size:.95rem;color:var(--text-dim);max-width:680px;margin-bottom:2.8rem;line-height:1.7}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
+.about-text p{color:var(--text-dim);margin-bottom:1rem;font-size:.97rem;line-height:1.85}
+.about-text strong{color:var(--text);font-weight:600}
+.about-cards{display:flex;flex-direction:column;gap:.9rem}
+.acard{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.1rem 1.4rem;transition:border-color .2s}
+.acard:hover{border-color:var(--accent-border-hi)}
+.acard h4{font-family:'Exo 2',sans-serif;font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+.acard p{font-size:.85rem;color:var(--text-dim);line-height:1.55}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.proj-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.7rem;display:flex;flex-direction:column;text-decoration:none;transition:all .25s}
+.proj-card:hover{border-color:var(--accent-border-hi);background:var(--bg-card-hover);transform:translateY(-3px)}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:1rem}
+.proj-icon{font-size:1.4rem;flex-shrink:0}
+.proj-arrow{color:var(--text-muted);font-size:1.1rem;transition:color .2s}
+.proj-card:hover .proj-arrow{color:var(--accent)}
+.proj-name{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.97rem;color:var(--text);margin-bottom:.6rem}
+.proj-desc{font-size:.85rem;color:var(--text-dim);line-height:1.65;flex:1;margin-bottom:1.2rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{background:var(--accent-dim);border:1px solid var(--accent-border);color:var(--accent);padding:.18rem .55rem;border-radius:3px;font-size:.67rem;font-family:'JetBrains Mono',monospace}
+
+/* SOC SECTION - distinct background */
+.soc-wrap{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5.5rem 2rem}
+.soc-inner{max-width:1100px;margin:0 auto}
+.soc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+.soc-desc p{color:var(--text-dim);font-size:.95rem;line-height:1.85;margin-bottom:.9rem}
+.soc-desc strong{color:var(--text)}
+.soc-skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.soc-skill{background:var(--bg-card);border:1px solid var(--border-card);border-radius:6px;padding:.75rem 1rem;font-size:.82rem;color:var(--text-dim);display:flex;align-items:center;gap:.6rem}
+.soc-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.soc-note{margin-top:2rem;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:8px;padding:1rem 1.4rem;font-size:.82rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
+.soc-note strong{color:var(--accent)}
+
+/* FIELDWORK */
+.ransomware-card{background:var(--bg-card);border:1px solid rgba(255,82,82,.25);border-left:3px solid var(--red);border-radius:8px;padding:1.7rem;margin-bottom:2rem}
+.ransomware-card h3{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.4rem}
+.ransomware-card .subtitle{font-size:.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:1rem;letter-spacing:.06em;text-transform:uppercase}
+.ransomware-card p{font-size:.875rem;color:var(--text-dim);line-height:1.75;margin-bottom:.8rem}
+.ransomware-card p:last-child{margin-bottom:0}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}
+.service-pill{background:var(--bg-card);border:1px solid var(--border-card);border-radius:6px;padding:.65rem 1rem;font-size:.82rem;color:var(--text-dim);display:flex;align-items:center;gap:.6rem}
+.service-pill span{width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* SKILLS */
+.skills-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
+.skill-cat{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.5rem;transition:all .2s}
+.skill-cat:hover{border-color:var(--accent-border-hi);background:var(--bg-card-hover)}
+.skill-cat-title{font-family:'Exo 2',sans-serif;font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.skill-cat-icon{font-size:1.1rem}
+.skill-list{list-style:none}
+.skill-list li{font-size:.82rem;color:var(--text-dim);padding:.22rem 0 .22rem .95rem;position:relative;line-height:1.5}
+.skill-list li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+.edu-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.6rem}
+.edu-card h3{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.3rem}
+.edu-card .edu-sub{font-size:.8rem;color:var(--text-dim);margin-bottom:.5rem}
+.edu-card .edu-detail{font-size:.78rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+.edu-badge{display:inline-block;padding:.2rem .7rem;border-radius:3px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem}
+.badge-grad{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.25)}
+.badge-intern{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+.cert-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.2rem .9rem;text-align:center;transition:all .2s}
+.cert-card:hover{border-color:var(--accent-border-hi);transform:translateY(-2px)}
+.cert-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;font-family:'Orbitron',monospace;font-weight:700;font-size:.68rem;letter-spacing:.04em}
+.cc-red{background:rgba(255,82,82,.1);color:var(--red);border:1px solid rgba(255,82,82,.2)}
+.cc-cyan{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.cc-amber{background:rgba(255,193,7,.1);color:var(--amber);border:1px solid rgba(255,193,7,.2)}
+.cert-name{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:.2rem}
+.cert-by{font-size:.7rem;color:var(--text-muted)}
+.cert-prog{font-size:.65rem;color:var(--amber);font-family:'JetBrains Mono',monospace;margin-top:.3rem}
+
+/* PHILOSOPHY */
+.phil-wrap{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5.5rem 2rem}
+.phil-inner{max-width:1100px;margin:0 auto}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.phil-principles{display:flex;flex-direction:column;gap:.8rem}
+.principle{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1rem 1.3rem;transition:border-color .2s}
+.principle:hover{border-color:var(--accent-border-hi)}
+.principle h4{font-family:'Exo 2',sans-serif;font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+.principle p{font-size:.83rem;color:var(--text-dim);line-height:1.55}
+.phil-examples{display:flex;flex-direction:column;gap:1.1rem}
+.example{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.3rem}
+.example .avoid{font-size:.78rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:.5rem;text-decoration:line-through}
+.example .use{font-size:.88rem;color:var(--text-dim);line-height:1.6}
+.example .use strong{color:var(--text)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:2.5rem}
+.contact-card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.4rem;text-align:center;text-decoration:none;display:block;transition:all .2s}
+.contact-card:hover{border-color:var(--accent-border-hi);transform:translateY(-2px)}
+.contact-icon{font-size:1.5rem;margin-bottom:.6rem}
+.contact-lbl{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.3rem}
+.contact-val{font-size:.85rem;color:var(--text);font-weight:500}
+.resume-section{background:var(--bg-card);border:1px solid var(--border-card);border-radius:8px;padding:1.8rem;margin-bottom:2rem}
+.resume-section h3{font-family:'Exo 2',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);margin-bottom:.4rem}
+.resume-section p{font-size:.85rem;color:var(--text-dim);margin-bottom:1.3rem}
+.resume-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-resume{background:var(--accent-dim);border:1px solid var(--accent-border);color:var(--accent);font-family:'Exo 2',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:.7rem 1.5rem;border-radius:3px;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-resume:hover{background:var(--accent);color:#07101e;border-color:var(--accent)}
+.contact-note{text-align:center;font-size:.85rem;color:var(--text-muted)}
+.contact-note strong{color:var(--accent)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 2.5rem}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:700;font-size:.85rem;color:var(--accent)}
+footer p{font-size:.78rem;color:var(--text-muted)}
+footer a{color:var(--accent);text-decoration:none}
+
+/* FADE IN */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.soc-grid,.phil-grid,.edu-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  nav{padding:.9rem 1.2rem}
+  section,.soc-wrap .soc-inner,.phil-wrap .phil-inner{padding:4rem 1.2rem}
+  .soc-wrap,.phil-wrap{padding:0}
+  .hero-name{font-size:2rem}
+  .stats-inner{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">MM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#security">Security Ops</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Open to Remote IT Roles &nbsp;·&nbsp; Puerto Rico, USA
+    </div>
+    <h1 class="hero-name">Mathew Montalvo</h1>
+    <div class="hero-role"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="hero-headline">Graduate IT Support and SOC-ready technician with real fieldwork, infrastructure, and security operations experience.</p>
+    <p class="hero-location">
+      San Sebastián, Puerto Rico &nbsp;·&nbsp; <strong>Open to US Remote Roles</strong> &nbsp;·&nbsp; Hybrid Available in PR
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="https://github.com/mmontalvo-sec" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/mathew-montalvo-7889a0243" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat fade-up">
+      <span class="stat-num">3.70</span>
+      <span class="stat-lbl">GPA</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">3+</span>
+      <span class="stat-lbl">Years IT Support</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">6</span>
+      <span class="stat-lbl">Certifications</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">3</span>
+      <span class="stat-lbl">GitHub Projects</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">B.S.</span>
+      <span class="stat-lbl">Computer &amp; Network Tech</span>
+    </div>
+    <div class="stat fade-up">
+      <span class="stat-num">🌐</span>
+      <span class="stat-lbl">Remote-Ready</span>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-up">
+    <p class="section-sup">Background</p>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a graduate IT Support, NOC, and Security Operations candidate based in Puerto Rico. I hold a <strong>B.S. in Computer and Network Technology</strong> with a Minor in Network Security (3.70 GPA, June 2026) from Inter American University of Puerto Rico, Aguadilla Campus.</p>
+        <p>My background combines <strong>3+ years of customer-facing technical support</strong> through Tech West PC Repair with a hands-on network security lab built during my degree program and a practicum internship at <strong>ITAuditors PR</strong> where I performed structured cabling deployments, configured live client network devices, and assisted with mail server security hardening.</p>
+        <p>What makes my background practical is that the work is not only technical. I have communicated with real users, explained problems clearly, managed expectations during high-stress incidents, documented service work, and given follow-up recommendations. I understand that supporting users is as important as supporting their systems.</p>
+        <p>I am currently targeting <strong>remote</strong> IT Support, Help Desk, NOC, Desktop Support, and entry-level SOC roles. I am available for hybrid engagements within Puerto Rico and open to fully remote positions across the US.</p>
+      </div>
+      <div class="about-cards">
+        <div class="acard">
+          <h4>Degree</h4>
+          <p>B.S. Computer and Network Technology &nbsp;·&nbsp; Minor: Network Security &nbsp;·&nbsp; GPA 3.70 &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; Inter American University of Puerto Rico</p>
+        </div>
+        <div class="acard">
+          <h4>Field Experience</h4>
+          <p>Tech West PC Repair &nbsp;·&nbsp; Independent IT Technician &nbsp;·&nbsp; 3+ Years &nbsp;·&nbsp; San Sebastián, PR</p>
+        </div>
+        <div class="acard">
+          <h4>Internship</h4>
+          <p>ITAuditors PR &nbsp;·&nbsp; Practicum Intern &nbsp;·&nbsp; 180 Hours &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Field deployments, network devices, mail server hardening</p>
+        </div>
+        <div class="acard">
+          <h4>Security Lab</h4>
+          <p>Wazuh SIEM &nbsp;·&nbsp; Snort IDS &nbsp;·&nbsp; Palo Alto &nbsp;·&nbsp; Cisco &nbsp;·&nbsp; Windows Server AD &nbsp;·&nbsp; Nessus &nbsp;·&nbsp; OpenVAS &nbsp;·&nbsp; Kali Linux</p>
+        </div>
+        <div class="acard">
+          <h4>Work Preference</h4>
+          <p>Open to US remote roles &nbsp;·&nbsp; Hybrid available in Puerto Rico</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-up">
+    <p class="section-sup">Portfolio</p>
+    <h2 class="section-title">Technical <span>Projects</span></h2>
+    <p class="section-sub">Three public repositories documenting real technical work: network security lab operations, Linux infrastructure, and customer-facing IT support fieldwork.</p>
+    <div class="projects-grid">
+
+      <a href="https://github.com/mmontalvo-sec/network-security-operations-lab" target="_blank" rel="noopener" class="proj-card">
+        <div class="proj-top">
+          <span class="proj-icon">🛡️</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-name">network-security-operations-lab</div>
+        <div class="proj-desc">Enterprise-style SOC/NOC lab built with physical hardware: Palo Alto PA-500, Cisco switching/routing, Windows Server 2016 Active Directory, Wazuh SIEM, Snort IDS, and Nessus/OpenVAS vulnerability scanning. Includes VLAN segmentation, firewall zones, alert validation, incident response workflows, and runbook documentation.</div>
+        <div class="proj-tags">
+          <span class="tag">wazuh</span>
+          <span class="tag">snort</span>
+          <span class="tag">palo-alto</span>
+          <span class="tag">active-directory</span>
+          <span class="tag">nessus</span>
+          <span class="tag">vlans</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/mmontalvo-sec/secure-cloud-infrastructure" target="_blank" rel="noopener" class="proj-card">
+        <div class="proj-top">
+          <span class="proj-icon">☁️</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-name">secure-cloud-infrastructure</div>
+        <div class="proj-desc">Hardened Ubuntu Server environment using Docker, Nextcloud, Pi-hole, Portainer, Tailscale VPN, UFW, Fail2Ban, and SSH key-only access. Zero public port exposure, automated backups, service health checks, and update procedures. Demonstrates Linux administration, Docker operations, and secure remote access design.</div>
+        <div class="proj-tags">
+          <span class="tag">ubuntu</span>
+          <span class="tag">docker</span>
+          <span class="tag">tailscale</span>
+          <span class="tag">fail2ban</span>
+          <span class="tag">pi-hole</span>
+          <span class="tag">hardening</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/mmontalvo-sec/techwest-it-support-fieldwork" target="_blank" rel="noopener" class="proj-card">
+        <div class="proj-top">
+          <span class="proj-icon">🔧</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-name">techwest-it-support-fieldwork</div>
+        <div class="proj-desc">Sanitized real-world service reports covering Windows endpoint troubleshooting, ransomware impact assessment, SSD upgrades, printer support, RAM diagnostics, backup planning, Active Directory user support, DNS/DHCP troubleshooting, and customer-facing communication.</div>
+        <div class="proj-tags">
+          <span class="tag">it-support</span>
+          <span class="tag">helpdesk</span>
+          <span class="tag">windows</span>
+          <span class="tag">active-directory</span>
+          <span class="tag">ransomware</span>
+          <span class="tag">dns-dhcp</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOC SECTION -->
+<div class="soc-wrap">
+  <div class="soc-inner fade-up" id="security">
+    <p class="section-sup">Security Operations</p>
+    <h2 class="section-title">SOC and Security <span>Operations Work</span></h2>
+    <p class="section-sub">Hands-on SOC-style lab experience built during my degree program and applied through the network security operations lab project.</p>
+    <div class="soc-grid">
+      <div class="soc-desc">
+        <p>My security operations experience comes from building and operating a <strong>SOC-style network lab using physical hardware</strong>: Palo Alto PA-500 firewall, Cisco Catalyst switching, Windows Server 2016 Active Directory, Wazuh SIEM, Snort IDS, and Nessus/OpenVAS vulnerability scanning. The focus was not just installing tools, but validating alerts, documenting evidence, troubleshooting visibility gaps, and writing runbooks that support incident-response style workflows.</p>
+        <p>I generated and investigated SIEM and IDS alerts from authentication events, endpoint behavior, Nmap scans, ICMP traffic, and vulnerability scan activity. I distinguished <strong>true positives from false positives</strong> with documented findings. I also configured port mirroring on Cisco switches to feed traffic into Snort and validated detection coverage.</p>
+        <p>For vulnerability management, I ran Nessus and OpenVAS/GVM scans against Windows and Linux targets, reviewed severity-based findings, and documented remediation recommendations and validation results.</p>
+        <div class="soc-note"><strong>NOTE:</strong> This is hands-on SOC-style lab experience built during degree coursework and project work, not professional SOC employment. All work was performed in an authorized lab environment.</div>
+      </div>
+      <div>
+        <div class="soc-skills-grid">
+          <div class="soc-skill"><span class="soc-dot"></span>Wazuh SIEM monitoring</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Snort IDS visibility</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Alert triage fundamentals</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Log review &amp; analysis</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Nessus vulnerability scanning</div>
+          <div class="soc-skill"><span class="soc-dot"></span>OpenVAS / GVM</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Endpoint monitoring</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Network segmentation</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Firewall zone policy</div>
+          <div class="soc-skill"><span class="soc-dot"></span>VLAN &amp; inter-VLAN routing</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Active Directory context</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Detection validation</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Port mirroring / SPAN</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Incident response workflow</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Runbook documentation</div>
+          <div class="soc-skill"><span class="soc-dot"></span>Kali Linux exposure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH WEST FIELDWORK -->
+<section id="fieldwork">
+  <div class="fade-up">
+    <p class="section-sup">Field Experience</p>
+    <h2 class="section-title">Tech West PC Repair <span>Fieldwork</span></h2>
+    <p class="section-sub">3+ years of customer-facing IT support delivering real-world endpoint repair, diagnostics, and service documentation for residential and small-business clients in San Sebastián, Puerto Rico.</p>
+
+    <div class="ransomware-card">
+      <div class="subtitle">Featured Service Report</div>
+      <h3>Ransomware Impact Assessment and Endpoint Restoration</h3>
+      <p>A client laptop was brought in after files became inaccessible. On inspection, HELP_DECRYPT ransom note artifacts were present in multiple formats (text, HTML, image). Symptoms were consistent with CryptoWall 3.0-style ransomware: original file names visible, file contents encrypted or unreadable, some images displaying corrupted visual output.</p>
+      <p>I <strong>assessed the ransomware impact, documented the encryption indicators, and attempted conventional recovery</strong> using Recuva, TestDisk, and PhotoRec. Recovery was not successful with available standard methods, and the client was clearly informed of that outcome before any further commitment. The original storage was replaced with a SATA SSD, a clean lightweight Windows environment (Tiny10) was deployed for compatibility with the older hardware, and the endpoint was returned to full working condition. The client was educated on the 3-2-1 backup model as the primary defense against future incidents.</p>
+      <p>This engagement required ransomware impact assessment, evidence documentation, recoverability evaluation, honest expectation management during a stressful situation, and backup education: the same skills that apply in a help desk or SOC support context.</p>
+    </div>
+
+    <h3 style="font-family:'Exo 2',sans-serif;font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem">Services Performed</h3>
+    <div class="services-grid">
+      <div class="service-pill"><span></span>Windows 10/11 troubleshooting</div>
+      <div class="service-pill"><span></span>Hardware diagnostics</div>
+      <div class="service-pill"><span></span>SSD upgrades &amp; OS installs</div>
+      <div class="service-pill"><span></span>RAM diagnostics &amp; replacement</div>
+      <div class="service-pill"><span></span>Thermal maintenance &amp; repaste</div>
+      <div class="service-pill"><span></span>Printer troubleshooting</div>
+      <div class="service-pill"><span></span>Backup planning &amp; setup</div>
+      <div class="service-pill"><span></span>Malware / ransomware response</div>
+      <div class="service-pill"><span></span>Endpoint restoration</div>
+      <div class="service-pill"><span></span>Active Directory user support</div>
+      <div class="service-pill"><span></span>DNS &amp; DHCP troubleshooting</div>
+      <div class="service-pill"><span></span>Microsoft 365 end-user support</div>
+      <div class="service-pill"><span></span>Small-office workstation support</div>
+      <div class="service-pill"><span></span>Service documentation</div>
+      <div class="service-pill"><span></span>Client education</div>
+      <div class="service-pill"><span></span>Printer maintenance &amp; configuration</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-up">
+    <p class="section-sup">Technical Skills</p>
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <div class="skills-cats">
+      <div class="skill-cat">
+        <div class="skill-cat-title"><span class="skill-cat-icon">💻</span>IT Support</div>
+        <ul class="skill-list">
+          <li>Windows 10 / 11 troubleshooting</li>
+          <li>Help desk support</li>
+          <li>Desktop &amp; laptop repair</li>
+          <li>Printer troubleshooting</li>
+          <li>Hardware diagnostics</li>
+          <li>SSD / RAM upgrades</li>
+          <li>OS installation &amp; imaging</li>
+          <li>Malware remediation</li>
+          <li>Backup assistance</li>
+          <li>M365 end-user support</li>
+          <li>RDP / AnyDesk / TeamViewer</li>
+          <li>Clonezilla / Macrium Reflect</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title"><span class="skill-cat-icon">🌐</span>Networking</div>
+        <ul class="skill-list">
+          <li>TCP/IP fundamentals</li>
+          <li>VLANs &amp; subnetting</li>
+          <li>DNS &amp; DHCP</li>
+          <li>Routing / NAT / OSPF</li>
+          <li>Firewall zones &amp; policy</li>
+          <li>Inter-VLAN routing</li>
+          <li>Palo Alto PA-500</li>
+          <li>Cisco IOS switching</li>
+          <li>MikroTik configuration</li>
+          <li>Port mirroring / SPAN</li>
+          <li>VPN (Tailscale)</li>
+          <li>Network troubleshooting</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title"><span class="skill-cat-icon">🖥️</span>Systems</div>
+        <ul class="skill-list">
+          <li>Windows Server 2016</li>
+          <li>Active Directory</li>
+          <li>DNS / DHCP (Windows Server)</li>
+          <li>Group Policy basics</li>
+          <li>Ubuntu Server</li>
+          <li>NGINX web server</li>
+          <li>Docker &amp; Docker Compose</li>
+          <li>Portainer</li>
+          <li>PowerShell</li>
+          <li>Bash scripting</li>
+          <li>SSH / key-based auth</li>
+          <li>Kali Linux</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title"><span class="skill-cat-icon">🔒</span>Security</div>
+        <ul class="skill-list">
+          <li>Wazuh SIEM</li>
+          <li>Snort IDS</li>
+          <li>Nessus vulnerability scanning</li>
+          <li>OpenVAS / GVM</li>
+          <li>UFW &amp; Fail2Ban</li>
+          <li>Alert triage fundamentals</li>
+          <li>Log review &amp; analysis</li>
+          <li>Ransomware impact assessment</li>
+          <li>Server hardening</li>
+          <li>Nmap / Wireshark / tcpdump</li>
+          <li>Security documentation</li>
+          <li>Incident response basics</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title"><span class="skill-cat-icon">📋</span>Operations</div>
+        <ul class="skill-list">
+          <li>Service reports</li>
+          <li>Runbook documentation</li>
+          <li>Troubleshooting logs</li>
+          <li>Client recommendations</li>
+          <li>Evidence documentation</li>
+          <li>Structured cabling</li>
+          <li>Rack &amp; patch panel work</li>
+          <li>Grandstream configuration</li>
+          <li>Incident ticketing (ServiceNow)</li>
+          <li>GitHub documentation</li>
+          <li>Microsoft Office / M365</li>
+          <li>Google Workspace</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="fade-up">
+    <p class="section-sup">Credentials</p>
+    <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-badge badge-grad">Graduated June 2026</span>
+        <h3>B.S. Computer and Network Technology</h3>
+        <div class="edu-sub">Minor in Network Security &nbsp;·&nbsp; GPA 3.70</div>
+        <div class="edu-detail">Inter American University of Puerto Rico, Aguadilla Campus</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge badge-intern">Internship · 2026</span>
+        <h3>Practicum Intern: ITAuditors PR</h3>
+        <div class="edu-sub">180 Hours &nbsp;·&nbsp; Puerto Rico</div>
+        <div class="edu-detail">Structured cabling &amp; rack work &nbsp;·&nbsp; MikroTik &amp; Grandstream deployment &nbsp;·&nbsp; Mail server security hardening &nbsp;·&nbsp; Network topology documentation</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Exo 2',sans-serif;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.2rem">Certifications</h3>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-circle cc-red">A+</div>
+        <div class="cert-name">CompTIA A+</div>
+        <div class="cert-by">CompTIA</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-red">N+</div>
+        <div class="cert-name">CompTIA Network+</div>
+        <div class="cert-by">CompTIA</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-red">ITF</div>
+        <div class="cert-name">CompTIA ITF+</div>
+        <div class="cert-by">CompTIA</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-cyan">EH</div>
+        <div class="cert-name">Ethical Hacker Pro</div>
+        <div class="cert-by">TestOut</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-cyan">PC</div>
+        <div class="cert-name">PC Pro</div>
+        <div class="cert-by">TestOut</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-cyan">IT</div>
+        <div class="cert-name">IT Fundamentals Pro</div>
+        <div class="cert-by">TestOut</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-circle cc-amber">S+</div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-by">CompTIA</div>
+        <div class="cert-prog">In Progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER SERVICE PHILOSOPHY -->
+<div class="phil-wrap">
+  <div class="phil-inner fade-up" id="philosophy">
+    <p class="section-sup">Support Philosophy</p>
+    <h2 class="section-title">Customer Service and <span>Communication</span></h2>
+    <p class="section-sub">In IT support, fixing the device is only half the job. The other half is helping the user understand what happened, what was done, and how to prevent it next time.</p>
+    <div class="phil-grid">
+      <div class="phil-principles">
+        <div class="principle">
+          <h4>Plain Language First</h4>
+          <p>Every technical finding is translated into language the user can act on. No jargon unless the client is technical.</p>
+        </div>
+        <div class="principle">
+          <h4>Expectation Management</h4>
+          <p>Outcomes that are uncertain, especially data recovery, are clearly stated before work begins. No false promises.</p>
+        </div>
+        <div class="principle">
+          <h4>Stay Calm Under Pressure</h4>
+          <p>Frustrated and worried clients calm down when the technician is steady, focused, and gives them a clear next step.</p>
+        </div>
+        <div class="principle">
+          <h4>Document Everything</h4>
+          <p>Every engagement produces a service summary the client can keep. Work done verbally only is work that gets forgotten.</p>
+        </div>
+        <div class="principle">
+          <h4>Educate, Don't Just Fix</h4>
+          <p>Clients who understand what happened are less likely to need the same repair twice. Prevention education is part of the job.</p>
+        </div>
+      </div>
+      <div class="phil-examples">
+        <div class="example">
+          <div class="avoid">Your HDD has high latency and poor random read performance.</div>
+          <div class="use"><strong>Instead:</strong> Your old drive is slowing down the computer. Replacing it with an SSD will make startup, apps, and file access noticeably faster.</div>
+        </div>
+        <div class="example">
+          <div class="avoid">The files are encrypted by ransomware. Recovery is not possible.</div>
+          <div class="use"><strong>Instead:</strong> The files are still visible, but their contents were locked by malware. Standard tools cannot restore them without a backup or a valid decryption key. Here is what we can do from here.</div>
+        </div>
+        <div class="example">
+          <div class="avoid">SMART data shows reallocated sectors above threshold. Imminent failure predicted.</div>
+          <div class="use"><strong>Instead:</strong> The drive is starting to fail. It still works today, but it is not reliable. Let's copy your important files off it now before anything is lost.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <p class="section-sup">Get In Touch</p>
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <p class="section-sub">Currently targeting remote IT Support, Help Desk, NOC, and entry-level SOC roles. Available for hybrid positions within Puerto Rico.</p>
+
+    <div class="resume-section">
+      <h3>Download Resume</h3>
+      <p>Three tailored versions available depending on the role you are hiring for:</p>
+      <div class="resume-btns">
+        <a href="./Mathew_Montalvo_IT_Support.pdf" class="btn-resume" download>IT Support Resume</a>
+        <a href="./Mathew_Montalvo_NOC_Technician.pdf" class="btn-resume" download>NOC Technician Resume</a>
+        <a href="./Mathew_Montalvo_SOC_Analyst.pdf" class="btn-resume" download>SOC Analyst Resume</a>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <a href="mailto:mathew.montalvoruiz@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val">mathew.montalvoruiz@gmail.com</div>
+      </a>
+      <a href="tel:7879434338" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">(787) 943-4338</div>
+      </a>
+      <a href="https://github.com/mmontalvo-sec" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">⌨️</div>
+        <div class="contact-lbl">GitHub</div>
+        <div class="contact-val">mmontalvo-sec</div>
+      </a>
+      <a href="https://www.linkedin.com/in/mathew-montalvo-7889a0243" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-lbl">LinkedIn</div>
+        <div class="contact-val">mathew-montalvo</div>
+      </a>
+      <a href="https://techwestpcr.com" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <div class="contact-lbl">Business</div>
+        <div class="contact-val">techwestpcr.com</div>
+      </a>
+    </div>
+
+    <p class="contact-note">
+      Based in <strong>San Sebastián, Puerto Rico</strong> &nbsp;·&nbsp; Open to US remote roles &nbsp;·&nbsp; Hybrid available in PR
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">MM</span>
+    <p>Mathew Montalvo &nbsp;·&nbsp; San Sebastián, Puerto Rico</p>
+    <p>
+      <a href="https://github.com/mmontalvo-sec" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/mathew-montalvo-7889a0243" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+      <a href="mailto:mathew.montalvoruiz@gmail.com">Email</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+const roles=["IT Support Technician","Help Desk Specialist","NOC Technician","SOC Analyst I","Desktop Support Technician","Security Operations"];
+let ri=0,ci=0,del=false;
+const el=document.getElementById('typed');
+function type(){
+  const w=roles[ri];
+  if(!del){el.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(type,1900);return;}setTimeout(type,72);}
+  else{el.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;setTimeout(type,320);return;}setTimeout(type,38);}
+}
+type();
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
